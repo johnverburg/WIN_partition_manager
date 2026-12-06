@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Per-machine MSI for Intune / GPO / SCCM. Build with wixl (msitools): wixl -a x64 msi.wxs -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Johnny Bravo Partition Manager" Language="1033" Version="1.0.0"
+           Manufacturer="John Verburg" UpgradeCode="6B1D8E7A-4C2F-4E19-9A1B-2F0B8C3D5E61">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine"
+             Description="Johnny Bravo Partition Manager" Comments="Move, grow and shrink partitions" />
+    <Media Id="1" Cabinet="app.cab" EmbedCab="yes" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+    <Icon Id="AppIcon" SourceFile="../assets/app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="$(var.PFDir)">
+        <Directory Id="INSTALLDIR" Name="Johnny Bravo Partition Manager">
+          <Component Id="MainExe" Guid="*" Win64="$(var.Win64)">
+            <File Id="AppExe" Source="../out/JohnnyBravoPartition.exe" KeyPath="yes" />
+            <File Id="Readme" Source="../README.md" />
+          </Component>
+          <Directory Id="UsbDir" Name="USB">
+            <Component Id="UsbScripts" Guid="*" Win64="$(var.Win64)">
+              <File Id="UsbPs1" Source="../winpe/Build-JBPartitionUSB.ps1" KeyPath="yes" />
+              <File Id="UsbCmd" Source="../winpe/Build-JBPartitionUSB.cmd" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="AppMenu" Name="Johnny Bravo Partition Manager">
+          <Component Id="Shortcuts" Guid="9C2A6F41-0B7D-4E3A-8D55-71E2F0A4B3C2">
+            <Shortcut Id="StartMenuShortcut" Name="Johnny Bravo Partition Manager" Target="[INSTALLDIR]JohnnyBravoPartition.exe" WorkingDirectory="INSTALLDIR" />
+            <RemoveFolder Id="RemoveAppMenu" On="uninstall" />
+            <RegistryValue Root="HKLM" Key="Software\JohnnyBravoPartition" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Feature Id="Main" Level="1">
+      <ComponentRef Id="MainExe" />
+      <ComponentRef Id="UsbScripts" />
+      <ComponentRef Id="Shortcuts" />
+    </Feature>
+  </Product>
+</Wix>

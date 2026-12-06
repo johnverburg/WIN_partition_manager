@@ -1,0 +1,5 @@
+out/
+tests/bin/
+tests/obj/
+shots/
+*.user
