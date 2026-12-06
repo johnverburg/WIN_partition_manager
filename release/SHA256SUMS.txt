@@ -1,4 +1,4 @@
-62207d3588f2d52225d424d5de0c97db94fe7536e76e4f67e54a5de7364d0485  JohnnyBravoPartition-1.0.0-portable.zip
+fafacc5a97d535e36496a4c3f851c12628ab0f31977f4f63a1392bf4e3df50c6  JohnnyBravoPartition-Setup-1.0.0.exe
 6019cfa817528e09c006a686137ff2dad51cb7145296692c418dcdab4bb65a0c  JohnnyBravoPartition-1.0.0-x64.msi
 5b2912e7095aa49191d45f8aa5368ac116332cdf7dc86b66158ad22afe3c047c  JohnnyBravoPartition-1.0.0-x86.msi
-fafacc5a97d535e36496a4c3f851c12628ab0f31977f4f63a1392bf4e3df50c6  JohnnyBravoPartition-Setup-1.0.0.exe
+62207d3588f2d52225d424d5de0c97db94fe7536e76e4f67e54a5de7364d0485  JohnnyBravoPartition-1.0.0-portable.zip
