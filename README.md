@@ -1,7 +1,7 @@
 # Johnny Bravo Partition Manager
 
 A partition manager for Windows that moves, grows and shrinks partitions. It shares its look with
-the [Johnny Bravo LAN Scanner](https://github.com/johnverburg/VIBE_MACos_LANSCANNER_ARM): one
+the Johnny Bravo LAN Scanner: one
 accent colour (the blond quiff, `#ffc629`), light and dark themes, and Dutch / English / German.
 
 ![Main window](docs/screenshot-light.png)
@@ -13,7 +13,7 @@ like. Nothing is written until you press the yellow button.
 |---|---|
 | ![Dark](docs/screenshot-dark.png) | ![Resize](docs/screenshot-resize.png) |
 
-> **Status:** version 1.0.1. The move engine and the FAT resizer pass automated tests on disk images.
+> **Status:** version 1.0.2. The move engine and the FAT resizer pass automated tests on disk images.
 > The Windows-specific code has not yet been run on real disks: partition tables, volume locking,
 > diskpart and boot repair. Try it in a VM first, or use **More › Simulation mode**, which checks and
 > logs everything but writes nothing.
@@ -26,10 +26,10 @@ All files are in [`release/`](release):
 
 | File | Use |
 |---|---|
-| `JohnnyBravoPartition-Setup-1.0.1.exe` | Installer with a Start menu entry and an uninstaller. Silent install: `/S` |
-| `JohnnyBravoPartition-1.0.1-x64.msi` | MSI for Intune, GPO or SCCM on 64-bit Windows, including Windows 11 ARM64 |
-| `JohnnyBravoPartition-1.0.1-x86.msi` | MSI for 32-bit Windows |
-| `JohnnyBravoPartition-1.0.1-portable.zip` | Runs without installing. Includes the bootable USB/ISO builder |
+| `JohnnyBravoPartition-Setup-1.0.2.exe` | Installer with a Start menu entry and an uninstaller. Silent install: `/S` |
+| `JohnnyBravoPartition-1.0.2-x64.msi` | MSI for Intune, GPO or SCCM on 64-bit Windows, including Windows 11 ARM64 |
+| `JohnnyBravoPartition-1.0.2-x86.msi` | MSI for 32-bit Windows |
+| `JohnnyBravoPartition-1.0.2-portable.zip` | Runs without installing. Includes the bootable USB/ISO builder |
 | `SHA256SUMS.txt` | Checksums |
 
 One executable covers every CPU. It is built "AnyCPU" against .NET Framework 4.5:
@@ -41,12 +41,13 @@ One executable covers every CPU. It is built "AnyCPU" against .NET Framework 4.5
 Deploy with Intune (Win32 app or line-of-business MSI):
 
 ```
-msiexec /i JohnnyBravoPartition-1.0.1-x64.msi /qn
-JohnnyBravoPartition-Setup-1.0.1.exe /S
+msiexec /i JohnnyBravoPartition-1.0.2-x64.msi /qn
+JohnnyBravoPartition-Setup-1.0.2.exe /S
 ```
 
 ## Changes
 
+* **1.0.2** — Update button: the program checks GitHub for a newer release (at startup, or via *More › Check for updates*). The update is downloaded, checked against the release's SHA256SUMS.txt, and installed the same way the program was installed: setup.exe, MSI, or by replacing the portable exe.
 * **1.0.1** — Grow and shrink an unlocked BitLocker volume that has NTFS inside (Windows 11 encrypts C: by default, also in VMs). BitLocker stays on; Windows resizes the encrypted volume itself. The message for in-use partitions now only appears when neither resizing nor moving is possible.
 * **1.0.0** — First release.
 
@@ -131,6 +132,23 @@ How sizes change:
   is missing, so the program estimates the minimum and Windows checks it when applying.
 * **FAT** resizing uses the program's own code. FAT can grow up to the size its FAT table was made
   for at format time, and the dialog shows that limit. It can shrink down to the last cluster in use.
+
+## Updates
+
+The program checks this repository's latest release at startup. You can switch that off with
+*More › Check for updates at startup*, and check by hand with *More › Check for updates*. When a
+newer version exists, a yellow "Update available" chip appears at the top right.
+
+The update follows how the program was installed:
+
+* **setup.exe:** the new installer is run silently.
+* **MSI:** the new MSI is installed with `msiexec`. For Intune-managed devices you will usually
+  deploy the new MSI through Intune instead.
+* **Portable:** the exe is replaced in place.
+
+Each download is checked against the release's `SHA256SUMS.txt` before it runs, and the program
+then restarts. The check uses GitHub's public API, so it needs this repository to be public.
+The bootable USB edition does not update itself; build a new stick instead.
 
 ## Bootable USB / ISO
 

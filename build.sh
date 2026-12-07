@@ -7,7 +7,7 @@ CSC=${CSC:-$(ls /usr/lib/dotnet/sdk/*/Roslyn/bincore/csc.dll | tail -1)}
 REF=${REF:-/usr/lib/mono/4.5-api}
 mkdir -p out
 refs=""
-for a in mscorlib System System.Core System.Drawing System.Windows.Forms System.Management; do refs="$refs -r:$REF/$a.dll"; done
+for a in mscorlib System System.Core System.Drawing System.Windows.Forms System.Management System.Runtime.Serialization System.Xml System.IO.Compression System.IO.Compression.FileSystem; do refs="$refs -r:$REF/$a.dll"; done
 dotnet "$CSC" -nologo -noconfig -nostdlib+ -langversion:latest -optimize+ -deterministic \
   -target:winexe -platform:anycpu -out:out/JohnnyBravoPartition.exe \
   -win32manifest:src/App/app.manifest -win32icon:assets/app.ico \

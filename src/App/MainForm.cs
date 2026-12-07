@@ -25,7 +25,7 @@ namespace JBPartition.App
         readonly Splitter _split = new Splitter { Dock = DockStyle.Bottom };
         readonly ListBox _queue = new ListBox();
         readonly Label _title = new Label(), _queueTitle = new Label(), _queueCount = new Label(), _statusText = new Label(), _queueHint = new Label();
-        readonly Pill _mode = new Pill(), _lang = new Pill { Arrow = true }, _theme = new Pill { Arrow = true };
+        readonly Pill _upd = new Pill { Visible = false }, _mode = new Pill(), _lang = new Pill { Arrow = true }, _theme = new Pill { Arrow = true };
         readonly RoundButton _apply = new RoundButton(RoundKind.Apply), _discard = new RoundButton(RoundKind.Discard), _undo = new RoundButton(RoundKind.Undo);
         readonly FlatButton _bResize = new FlatButton(), _bCreate = new FlatButton(), _bDelete = new FlatButton(), _bFormat = new FlatButton(),
                             _bCopy = new FlatButton(), _bMore = new FlatButton { ShowArrow = true }, _bRefresh = new FlatButton();
@@ -87,7 +87,8 @@ namespace JBPartition.App
             _logo.Location = new Point(Theme.S(14), Theme.S(9)); _logo.Size = new Size(Theme.S(22), Theme.S(22));
             _title.AutoSize = true; _title.Font = Theme.Title; _title.Location = new Point(Theme.S(42), Theme.S(11)); _title.BackColor = Color.Transparent;
             _mode.Visible = false;
-            _header.Controls.AddRange(new Control[] { _logo, _title, _mode, _lang, _theme });
+            _header.Controls.AddRange(new Control[] { _logo, _title, _mode, _upd, _lang, _theme });
+            _upd.Click += (o, e) => ShowUpdate();
             _lang.Click += (o, e) => PopLang();
             _theme.Click += (o, e) => PopTheme();
 
@@ -116,7 +117,8 @@ namespace JBPartition.App
             int r = _header.Width - Theme.S(14);
             _lang.Fit(); _theme.Fit(); _mode.Fit();
             _lang.Location = new Point(r - _lang.Width, Theme.S(8)); r = _lang.Left - Theme.S(8);
-            _theme.Location = new Point(r - _theme.Width, Theme.S(8));
+            _theme.Location = new Point(r - _theme.Width, Theme.S(8)); r = _theme.Left - Theme.S(8);
+            if (_upd.Visible) { _upd.Fit(); _upd.Location = new Point(r - _upd.Width, Theme.S(8)); }
             _mode.Location = new Point(_title.Right + Theme.S(12), Theme.S(8));
 
             int x = _undo.Right + Theme.S(14), y = Theme.S(40) + (_apply.Height - Theme.S(28)) / 2;
@@ -228,6 +230,7 @@ namespace JBPartition.App
             LayoutHeader();
             Rescan();
             if (!_demo) BeginInvoke((Action)CheckJournals);
+            if (_set.AutoUpdate && Updater.Kind() != InstallKind.None && Environment.OSVersion.Platform == PlatformID.Win32NT) CheckUpdate(false);
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
@@ -517,6 +520,54 @@ namespace JBPartition.App
             Rescan();
         }
 
+        // ------------------------------------------------------------------ updates
+
+        ReleaseInfo _release;
+
+        void CheckUpdate(bool manual)
+        {
+            System.Threading.ThreadPool.QueueUserWorkItem(_ =>
+            {
+                ReleaseInfo r = null; Exception err = null;
+                try { r = Updater.CheckNewer(); } catch (Exception ex) { err = ex; AppLog.Write("Update check: " + ex.Message); }
+                if (!IsHandleCreated) return;
+                BeginInvoke((Action)(() =>
+                {
+                    _release = r;
+                    _upd.Visible = r != null;
+                    if (r != null) { _upd.Text = I18n.F("upd_pill", r.Version); _upd.Dot = Theme.P.Blonde; _upd.Fit(); LayoutHeader(); }
+                    if (manual)
+                    {
+                        if (err != null) MessageDialog.Info(this, I18n.T("upd_title"), I18n.T("upd_failed") + "\n\n" + err.Message);
+                        else if (r == null) MessageDialog.Info(this, I18n.T("upd_title"), I18n.F("upd_none", Updater.Current));
+                        else ShowUpdate();
+                    }
+                }));
+            });
+        }
+
+        void ShowUpdate()
+        {
+            if (_release == null) return;
+            var kind = Updater.Kind();
+            using (var d = new UpdateDialog(_release, kind))
+                if (d.ShowDialog(this) != DialogResult.OK) return;
+            if (_q.Ops.Count > 0 && !MessageDialog.Confirm(this, I18n.T("upd_title"), I18n.F("quit_q", _q.Ops.Count), true, I18n.T("upd_install"))) return;
+            bool exit = false; Exception err = null;
+            var r = _release;
+            Cursor = Cursors.WaitCursor; _strip.Indeterminate = true;
+            var t = new System.Threading.Thread(() =>
+            {
+                try { exit = Updater.Install(r, s => BeginInvoke((Action)(() => _statusText.Text = s))); }
+                catch (Exception ex) { err = ex; AppLog.Write("Update: " + ex); }
+            }) { IsBackground = true };
+            t.Start();
+            while (t.IsAlive) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+            Cursor = Cursors.Default; _strip.Indeterminate = false;
+            if (err != null) { MessageDialog.Info(this, I18n.T("upd_title"), I18n.T("upd_failed") + "\n\n" + err.Message); return; }
+            if (exit) { _q.Clear(); _set.Save(); Application.Exit(); }
+        }
+
         // ------------------------------------------------------------------ test hooks (screenshots)
 
         public void Shown2()
@@ -545,6 +596,9 @@ namespace JBPartition.App
                 case "resizebl":
                     var bl = d1.Partitions.First(x => x.Fs == FsKind.BitLocker);
                     return new ResizeMoveDialog(d1, bl, 14 * Units.GiB, long.MaxValue, false, null);
+                case "update":
+                    var rel = new ReleaseInfo { Version = new Version(1, 0, 2), Tag = "v1.0.2", Notes = "Bug fix release of **Johnny Bravo Partition Manager**.\n\n**Changed**\n- Example change one\n- Example change two" };
+                    return new UpdateDialog(rel, InstallKind.Setup);
                 case "create": return new CreateDialog(d1, Regions.FreeRegions(d1).Last(), new List<char> { 'H', 'I', 'J' });
                 case "apply": return new ApplyDialog(_q.Ops, false);
                 case "format": return new FormatDialog(d1.Partitions[0]);
@@ -592,6 +646,9 @@ namespace JBPartition.App
             m.Items.Add(new ToolStripSeparator());
             Add("m_log", () => { try { if (AppLog.File != null) Process.Start("notepad.exe", AppLog.File); } catch { } }, AppLog.File != null);
             Add("m_cmd", () => { try { Process.Start("cmd.exe"); } catch { } });
+            m.Items.Add(new ToolStripSeparator());
+            Add("m_update", () => CheckUpdate(true), !_demo && Updater.Kind() != InstallKind.None);
+            Add("m_autoupdate", () => { _set.AutoUpdate = !_set.AutoUpdate; _set.Save(); }, Updater.Kind() != InstallKind.None, _set.AutoUpdate);
             Add("m_about", () => MessageDialog.Info(this, "Johnny Bravo Partition Manager",
                 I18n.F("about", Application.ProductVersion, Environment.Is64BitProcess ? "64-bit" : "32-bit", Environment.OSVersion.VersionString,
                        Environment.Version.ToString(), AppLog.File ?? "-")));

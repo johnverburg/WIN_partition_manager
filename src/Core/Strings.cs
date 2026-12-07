@@ -6,6 +6,17 @@ namespace JBPartition.Core
     {
         static Dictionary<string, string> Nl() => new Dictionary<string, string>
         {
+            ["m_update"] = "Zoeken naar updates", ["m_autoupdate"] = "Bij het starten op updates controleren",
+            ["upd_title"] = "Update", ["upd_pill"] = "Update {0} beschikbaar", ["upd_available"] = "Versie {0} is beschikbaar (je hebt {1}).",
+            ["upd_none"] = "Je hebt de nieuwste versie ({0}).", ["upd_failed"] = "Zoeken of installeren van de update is mislukt.",
+            ["upd_install"] = "Installeren", ["upd_later"] = "Later",
+            ["upd_how_setup"] = "De nieuwe installer wordt gedownload, gecontroleerd (SHA-256) en stil uitgevoerd; daarna start het programma opnieuw.",
+            ["upd_how_msi"] = "Het nieuwe MSI-pakket wordt gedownload, gecontroleerd (SHA-256) en geïnstalleerd; daarna start het programma opnieuw.",
+            ["upd_how_portable"] = "De nieuwe portable versie wordt gedownload, gecontroleerd (SHA-256) en vervangt deze exe; daarna start het programma opnieuw.",
+            ["upd_how_none"] = "Updaten kan niet vanuit de USB-opstartversie. Maak een nieuwe stick met de nieuwe versie.",
+            ["upd_downloading"] = "Downloaden: {0}", ["upd_verifying"] = "Controleren…", ["upd_installing"] = "Installeren…",
+            ["upd_noasset"] = "Deze release bevat geen bestand voor deze installatie.", ["upd_nosums"] = "Deze release bevat geen controlegetallen (SHA256SUMS.txt); de update wordt niet geïnstalleerd.",
+            ["upd_badsum"] = "Het gedownloade bestand komt niet overeen met de controlegetallen. De update wordt niet geïnstalleerd.",
             ["ok"] = "OK", ["cancel"] = "Annuleren", ["close"] = "Sluiten", ["none"] = "Geen", ["default"] = "Standaard", ["err"] = "Fout",
             // table / map
             ["c_part"] = "Partitie", ["c_fs"] = "Bestandssysteem", ["c_cap"] = "Capaciteit", ["c_used"] = "Gebruikt", ["c_free"] = "Vrij",
@@ -91,6 +102,17 @@ namespace JBPartition.Core
 
         static Dictionary<string, string> En() => new Dictionary<string, string>
         {
+            ["m_update"] = "Check for updates", ["m_autoupdate"] = "Check for updates at startup",
+            ["upd_title"] = "Update", ["upd_pill"] = "Update {0} available", ["upd_available"] = "Version {0} is available (you have {1}).",
+            ["upd_none"] = "You have the latest version ({0}).", ["upd_failed"] = "Checking for or installing the update failed.",
+            ["upd_install"] = "Install", ["upd_later"] = "Later",
+            ["upd_how_setup"] = "The new installer is downloaded, verified (SHA-256) and run silently; then the program restarts.",
+            ["upd_how_msi"] = "The new MSI package is downloaded, verified (SHA-256) and installed; then the program restarts.",
+            ["upd_how_portable"] = "The new portable version is downloaded, verified (SHA-256) and replaces this exe; then the program restarts.",
+            ["upd_how_none"] = "Updating is not possible from the USB boot edition. Make a new stick with the new version.",
+            ["upd_downloading"] = "Downloading: {0}", ["upd_verifying"] = "Verifying…", ["upd_installing"] = "Installing…",
+            ["upd_noasset"] = "This release has no file for this kind of installation.", ["upd_nosums"] = "This release has no checksums (SHA256SUMS.txt); the update is not installed.",
+            ["upd_badsum"] = "The downloaded file does not match the checksums. The update is not installed.",
             ["ok"] = "OK", ["cancel"] = "Cancel", ["close"] = "Close", ["none"] = "None", ["default"] = "Default", ["err"] = "Error",
             ["c_part"] = "Partition", ["c_fs"] = "File system", ["c_cap"] = "Capacity", ["c_used"] = "Used", ["c_free"] = "Free",
             ["c_type"] = "Type", ["c_status"] = "Status",
@@ -170,6 +192,17 @@ namespace JBPartition.Core
 
         static Dictionary<string, string> De() => new Dictionary<string, string>
         {
+            ["m_update"] = "Nach Updates suchen", ["m_autoupdate"] = "Beim Start nach Updates suchen",
+            ["upd_title"] = "Update", ["upd_pill"] = "Update {0} verfügbar", ["upd_available"] = "Version {0} ist verfügbar (du hast {1}).",
+            ["upd_none"] = "Du hast die neueste Version ({0}).", ["upd_failed"] = "Suchen oder Installieren des Updates ist fehlgeschlagen.",
+            ["upd_install"] = "Installieren", ["upd_later"] = "Später",
+            ["upd_how_setup"] = "Der neue Installer wird heruntergeladen, geprüft (SHA-256) und still ausgeführt; danach startet das Programm neu.",
+            ["upd_how_msi"] = "Das neue MSI-Paket wird heruntergeladen, geprüft (SHA-256) und installiert; danach startet das Programm neu.",
+            ["upd_how_portable"] = "Die neue portable Version wird heruntergeladen, geprüft (SHA-256) und ersetzt diese exe; danach startet das Programm neu.",
+            ["upd_how_none"] = "Aus der USB-Bootversion kann nicht aktualisiert werden. Erstelle einen neuen Stick mit der neuen Version.",
+            ["upd_downloading"] = "Herunterladen: {0}", ["upd_verifying"] = "Prüfen…", ["upd_installing"] = "Installieren…",
+            ["upd_noasset"] = "Diese Version enthält keine Datei für diese Installationsart.", ["upd_nosums"] = "Diese Version enthält keine Prüfsummen (SHA256SUMS.txt); das Update wird nicht installiert.",
+            ["upd_badsum"] = "Die heruntergeladene Datei passt nicht zu den Prüfsummen. Das Update wird nicht installiert.",
             ["ok"] = "OK", ["cancel"] = "Abbrechen", ["close"] = "Schließen", ["none"] = "Keiner", ["default"] = "Standard", ["err"] = "Fehler",
             ["c_part"] = "Partition", ["c_fs"] = "Dateisystem", ["c_cap"] = "Kapazität", ["c_used"] = "Belegt", ["c_free"] = "Frei",
             ["c_type"] = "Typ", ["c_status"] = "Status",

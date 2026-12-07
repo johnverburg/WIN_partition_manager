@@ -11,9 +11,9 @@ using JBPartition.Core;
 [assembly: AssemblyDescription("Partitions verplaatsen, vergroten en verkleinen")]
 [assembly: AssemblyCompany("John Verburg")]
 [assembly: AssemblyCopyright("© 2026 John Verburg")]
-[assembly: AssemblyVersion("1.0.1.0")]
-[assembly: AssemblyFileVersion("1.0.1.0")]
-[assembly: AssemblyInformationalVersion("1.0.1")]
+[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyFileVersion("1.0.2.0")]
+[assembly: AssemblyInformationalVersion("1.0.2")]
 
 namespace JBPartition.App
 {
@@ -29,6 +29,7 @@ namespace JBPartition.App
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             AppLog.Init();
+            Updater.CleanupOld();
             var settings = Settings.Load();
             I18n.Set(Arg(args, "--lang") ?? settings.Lang ?? I18n.DefaultLang());
             Theme.Init();

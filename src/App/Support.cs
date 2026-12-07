@@ -46,7 +46,7 @@ namespace JBPartition.App
     public sealed class Settings
     {
         public string Lang, Theme = "auto";
-        public bool DryRun, Verify = true;
+        public bool DryRun, Verify = true, AutoUpdate = true;
         public int MapHeight;
         static string Path_;
 
@@ -69,6 +69,7 @@ namespace JBPartition.App
                     if (k == "theme") s.Theme = v;
                     if (k == "dryrun") s.DryRun = v == "1";
                     if (k == "verify") s.Verify = v != "0";
+                    if (k == "autoupdate") s.AutoUpdate = v != "0";
                     if (k == "map") int.TryParse(v, out s.MapHeight);
                 }
             }
@@ -83,7 +84,7 @@ namespace JBPartition.App
                 Directory.CreateDirectory(Path.GetDirectoryName(Path_));
                 System.IO.File.WriteAllLines(Path_, new[]
                 {
-                    "lang=" + Lang, "theme=" + Theme, "dryrun=" + (DryRun ? 1 : 0), "verify=" + (Verify ? 1 : 0), "map=" + MapHeight,
+                    "lang=" + Lang, "theme=" + Theme, "dryrun=" + (DryRun ? 1 : 0), "verify=" + (Verify ? 1 : 0), "autoupdate=" + (AutoUpdate ? 1 : 0), "map=" + MapHeight,
                 });
             }
             catch { }
