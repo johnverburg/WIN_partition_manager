@@ -2,7 +2,7 @@
 # Builds every deliverable into release/
 set -euo pipefail
 cd "$(dirname "$0")"
-V=1.0.0
+V=1.0.1
 ./build.sh >/dev/null
 rm -rf release && mkdir -p release
 ( cd installer && makensis -V2 setup.nsi )

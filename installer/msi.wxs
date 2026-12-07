@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Per-machine MSI for Intune / GPO / SCCM. Build with wixl (msitools): wixl -a x64 msi.wxs -->
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="*" Name="Johnny Bravo Partition Manager" Language="1033" Version="1.0.0"
+  <Product Id="*" Name="Johnny Bravo Partition Manager" Language="1033" Version="1.0.1"
            Manufacturer="John Verburg" UpgradeCode="6B1D8E7A-4C2F-4E19-9A1B-2F0B8C3D5E61">
     <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine"
              Description="Johnny Bravo Partition Manager" Comments="Move, grow and shrink partitions" />

@@ -82,6 +82,11 @@ namespace JBPartition.Core
         public bool HasPagefile;
         public bool ContainsWindows;          // \Windows\System32\config\SYSTEM present (offline or online)
         public bool IsBitLockerLocked;
+        public FsKind InnerFs = FsKind.Unknown;   // file system inside an unlocked BitLocker volume
+
+        /// <summary>NTFS, or an unlocked BitLocker volume with NTFS inside: Windows resizes these online (diskpart).</summary>
+        public bool ResizeAsNtfs => Fs == FsKind.Ntfs || (Fs == FsKind.BitLocker && !IsBitLockerLocked && InnerFs == FsKind.Ntfs);
+        public bool CanResizeFs => ResizeAsNtfs || Fs.IsFat();
 
         // --- simulation state (UI) ---
         public bool PendingNew;

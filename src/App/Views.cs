@@ -66,7 +66,7 @@ namespace JBPartition.App
 
         public static string Fs(PartitionInfo p)
         {
-            if (p.Fs == FsKind.BitLocker) return "BitLocker";
+            if (p.Fs == FsKind.BitLocker) return p.InnerFs == FsKind.Unknown ? "BitLocker" : "BitLocker (" + p.InnerFs.Display() + ")";
             if (p.Fs == FsKind.Unknown) return p.IsMsr ? "" : I18n.T("fs_unknown");
             if (p.Fs == FsKind.Unformatted) return I18n.T("unformatted");
             return p.Fs.Display();

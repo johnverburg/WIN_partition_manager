@@ -66,7 +66,7 @@ namespace JBPartition.Core
             var p = Part(op.Disk, op.Offset, out var d);
             if (p.Length != op.Length) throw new InvalidOperationException(I18n.T("err_changed"));
             if (!d.Supported) throw new InvalidOperationException(I18n.T("err_dynamic"));
-            if (op.NewLength != op.Length && !p.Fs.IsResizable()) throw new InvalidOperationException(I18n.F("err_noresize", p.Fs.Display()));
+            if (op.NewLength != op.Length && !p.CanResizeFs) throw new InvalidOperationException(I18n.F("err_noresize", p.Fs.Display()));
 
             long off = op.Offset;
             if (op.NewLength < p.Length) { Resize(d, p, op.NewLength); p = Part(op.Disk, off, out d); }
@@ -85,7 +85,7 @@ namespace JBPartition.Core
         void Resize(DiskInfo d, PartitionInfo p, long newLen)
         {
             _c.Progress(-1, I18n.T("st_resizing"));
-            if (p.Fs == FsKind.Ntfs)
+            if (p.ResizeAsNtfs)
             {
                 long delta = newLen - p.Length;
                 if (delta % Units.MiB != 0) throw new InvalidOperationException("NTFS resize must be a multiple of 1 MB");

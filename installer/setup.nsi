@@ -6,7 +6,7 @@ Unicode true
 
 !define APP      "Johnny Bravo Partition Manager"
 !define EXE      "JohnnyBravoPartition.exe"
-!define VERSION  "1.0.0"
+!define VERSION  "1.0.1"
 !define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\JohnnyBravoPartition"
 
 Name "${APP}"
@@ -15,7 +15,7 @@ InstallDir "$PROGRAMFILES\Johnny Bravo Partition Manager"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 BrandingText "${APP} ${VERSION}"
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.0.1.0"
 VIAddVersionKey /LANG=1033 "ProductName" "${APP}"
 VIAddVersionKey /LANG=1033 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=1033 "FileDescription" "${APP} Setup"

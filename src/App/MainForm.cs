@@ -341,8 +341,8 @@ namespace JBPartition.App
         {
             var p = SelPart; var d = SelDisk;
             if (!CanResize(p, d)) return;
-            if (p.InUse && !p.Fs.IsResizable())
-            { MessageDialog.Info(this, I18n.T("dlg_resize"), I18n.T("note_inuse")); return; }
+            if (p.InUse && !p.CanResizeFs)
+            { MessageDialog.Info(this, I18n.T("dlg_resize"), I18n.F("note_inuse_fixed", Describe.Fs(p))); return; }
             long min, max; bool est; string note;
             Cursor = Cursors.WaitCursor;
             try { SizeLimits.Get(RealDisk(d.Number) ?? d, p, _demo, out min, out max, out est, out note); }
@@ -542,6 +542,9 @@ namespace JBPartition.App
                 case "resize":
                     var p = d1.Partitions[1];
                     return new ResizeMoveDialog(d1, p, 9 * Units.GiB + 400 * Units.MiB, 32 * Units.GiB + 900 * Units.MiB, false, I18n.F("note_fatmax", Units.Size(32 * Units.GiB + 900 * Units.MiB)));
+                case "resizebl":
+                    var bl = d1.Partitions.First(x => x.Fs == FsKind.BitLocker);
+                    return new ResizeMoveDialog(d1, bl, 14 * Units.GiB, long.MaxValue, false, null);
                 case "create": return new CreateDialog(d1, Regions.FreeRegions(d1).Last(), new List<char> { 'H', 'I', 'J' });
                 case "apply": return new ApplyDialog(_q.Ops, false);
                 case "format": return new FormatDialog(d1.Partitions[0]);

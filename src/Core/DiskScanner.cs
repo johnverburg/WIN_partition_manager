@@ -152,7 +152,14 @@ namespace JBPartition.Core
             {
                 p.Label = label.ToString();
                 var f = fs.ToString().ToUpperInvariant();
-                if (p.Fs != FsKind.BitLocker)
+                if (p.Fs == FsKind.BitLocker)
+                {
+                    if (f == "NTFS") p.InnerFs = FsKind.Ntfs;
+                    else if (f == "FAT32") p.InnerFs = FsKind.Fat32;
+                    else if (f == "EXFAT") p.InnerFs = FsKind.ExFat;
+                    else if (f == "RAW") p.IsBitLockerLocked = true;
+                }
+                else
                 {
                     if (f == "NTFS") p.Fs = FsKind.Ntfs;
                     else if (f == "FAT32") p.Fs = FsKind.Fat32;

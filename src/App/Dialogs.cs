@@ -128,7 +128,7 @@ namespace JBPartition.App
         {
             Regions.Window(d, p, out long lo, out long hi);
             AddText(I18n.T("dlg_resize") + " — " + Describe.Name(p) + "  (" + d.Title + ")", null, Theme.Title);
-            _bar.CanResize = p.Fs.IsResizable() && !p.IsBitLockerLocked;
+            _bar.CanResize = p.CanResizeFs;
             _bar.CanMove = !p.IsLogical && !p.InUse;
             _bar.LeftEdge = !p.IsLogical;
             _bar.Used = p.UsedBytes;
@@ -156,6 +156,7 @@ namespace JBPartition.App
                 info.Add(I18n.F("lim_minmax", Units.Size(_bar.MinLen), Units.Size(_bar.MaxLen)) + (minEstimated ? " " + I18n.T("lim_est") : ""));
             if (fsNote != null) info.Add(fsNote);
             if (!_bar.CanResize) info.Add(I18n.F("note_moveonly", Describe.Fs(p)));
+            else if (p.Fs == FsKind.BitLocker) info.Add(I18n.T("note_bitlocker"));
             if (p.InUse) info.Add(I18n.T("note_inuse"));
             if (p.IsLogical) info.Add(I18n.T("note_logical"));
             if (d.Style == PartitionStyle.Mbr && (p.ContainsWindows || p.Active) && _bar.CanMove) info.Add(I18n.T("note_mbrboot"));

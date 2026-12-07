@@ -96,7 +96,7 @@ namespace JBPartition.App
         public static void Get(DiskInfo d, PartitionInfo p, bool demo, out long min, out long max, out bool estimated, out string note)
         {
             min = p.Length; max = p.Length; estimated = false; note = null;
-            if (!p.Fs.IsResizable() || p.IsBitLockerLocked) return;
+            if (!p.CanResizeFs) return;
             max = long.MaxValue;
             if (demo)
             {
@@ -104,7 +104,7 @@ namespace JBPartition.App
                 estimated = true;
                 return;
             }
-            if (p.Fs == FsKind.Ntfs)
+            if (p.ResizeAsNtfs)
             {
                 if (TryWmi(d.Number, p.Offset, out long wmin, out long wmax)) { min = wmin; return; }
                 long used = Math.Max(0, p.UsedBytes);
@@ -162,7 +162,7 @@ namespace JBPartition.App
             d1.Partitions.Add(new PartitionInfo { PartitionNumber = 1, Offset = 1 * M, Length = 500 * G, MbrType = 0x07, Fs = FsKind.Ntfs, Label = "Data", MountPoints = { @"D:\" }, UsedBytes = 311 * G, FreeBytes = 189 * G });
             d1.Partitions.Add(new PartitionInfo { PartitionNumber = 2, Offset = 1 * M + 500 * G, Length = 32 * G, MbrType = 0x0C, Fs = FsKind.Fat32, Label = "BACKUP", MountPoints = { @"E:\" }, UsedBytes = 9 * G, FreeBytes = 23 * G });
             d1.Partitions.Add(new PartitionInfo { PartitionNumber = 3, Offset = 1 * M + 600 * G, Length = 120 * G, MbrType = 0x83, Fs = FsKind.Ext4 });
-            d1.Partitions.Add(new PartitionInfo { PartitionNumber = 4, Offset = 1 * M + 720 * G, Length = 80 * G, MbrType = 0x07, Fs = FsKind.BitLocker, Label = "Kluis", MountPoints = { @"F:\" }, UsedBytes = 12 * G, FreeBytes = 68 * G });
+            d1.Partitions.Add(new PartitionInfo { PartitionNumber = 4, Offset = 1 * M + 720 * G, Length = 80 * G, MbrType = 0x07, Fs = FsKind.BitLocker, InnerFs = FsKind.Ntfs, Label = "Kluis", MountPoints = { @"F:\" }, UsedBytes = 12 * G, FreeBytes = 68 * G });
 
             var d2 = new DiskInfo { Number = 2, Model = "SanDisk Ultra USB 3.0", BusType = "USB", Removable = true, Size = 30752636928, Style = PartitionStyle.Mbr, MbrSignature = 0x0012AB34, UsableStart = 512, UsableEnd = 30752636928 };
             d2.Partitions.Add(new PartitionInfo { PartitionNumber = 1, Offset = 1 * M, Length = 30752636928 - M, MbrType = 0x07, Fs = FsKind.ExFat, Label = "STICK", MountPoints = { @"G:\" }, UsedBytes = 4 * G, FreeBytes = 24 * G, Active = true });
