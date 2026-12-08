@@ -6,14 +6,14 @@ using System.Threading;
 using System.Windows.Forms;
 using JBPartition.Core;
 
-[assembly: AssemblyTitle("Johnny Bravo Partition Manager")]
-[assembly: AssemblyProduct("Johnny Bravo Partition Manager")]
+[assembly: AssemblyTitle("stack42 Partition Manager")]
+[assembly: AssemblyProduct("stack42 Partition Manager")]
 [assembly: AssemblyDescription("Partitions verplaatsen, vergroten en verkleinen")]
 [assembly: AssemblyCompany("John Verburg")]
 [assembly: AssemblyCopyright("© 2026 John Verburg")]
-[assembly: AssemblyVersion("1.0.2.0")]
-[assembly: AssemblyFileVersion("1.0.2.0")]
-[assembly: AssemblyInformationalVersion("1.0.2")]
+[assembly: AssemblyVersion("1.0.3.0")]
+[assembly: AssemblyFileVersion("1.0.3.0")]
+[assembly: AssemblyInformationalVersion("1.0.3")]
 
 namespace JBPartition.App
 {

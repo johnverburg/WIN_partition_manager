@@ -44,7 +44,7 @@ namespace JBPartition.Core
                 }
             }
             catch { }
-            string pd = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "JohnnyBravoPartition", "journal");
+            string pd = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "stack42PartitionManager", "journal");
             System.IO.Directory.CreateDirectory(pd);
             return pd;
         }

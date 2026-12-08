@@ -1,21 +1,21 @@
-; Johnny Bravo Partition Manager — installer (Windows 7 SP1 … Windows 11, Server 2012 … 2025; x86, x64, ARM64)
+; stack42 Partition Manager — installer (Windows 7 SP1 … Windows 11, Server 2012 … 2025; x86, x64, ARM64)
 Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
 !include "LogicLib.nsh"
 
-!define APP      "Johnny Bravo Partition Manager"
-!define EXE      "JohnnyBravoPartition.exe"
-!define VERSION  "1.0.2"
-!define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\JohnnyBravoPartition"
+!define APP      "stack42 Partition Manager"
+!define EXE      "stack42-PartitionManager.exe"
+!define VERSION  "1.0.3"
+!define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\stack42PartitionManager"
 
 Name "${APP}"
-OutFile "..\out\JohnnyBravoPartition-Setup-${VERSION}.exe"
-InstallDir "$PROGRAMFILES\Johnny Bravo Partition Manager"
+OutFile "..\out\stack42-PartitionManager-Setup-${VERSION}.exe"
+InstallDir "$PROGRAMFILES\stack42 Partition Manager"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 BrandingText "${APP} ${VERSION}"
-VIProductVersion "1.0.2.0"
+VIProductVersion "1.0.3.0"
 VIAddVersionKey /LANG=1033 "ProductName" "${APP}"
 VIAddVersionKey /LANG=1033 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=1033 "FileDescription" "${APP} Setup"
@@ -53,7 +53,7 @@ Function .onInit
   !insertmacro MUI_LANGDLL_DISPLAY
   ${If} ${RunningX64}
     SetRegView 64
-    StrCpy $INSTDIR "$PROGRAMFILES64\Johnny Bravo Partition Manager"
+    StrCpy $INSTDIR "$PROGRAMFILES64\stack42 Partition Manager"
   ${EndIf}
   ReadRegDWORD $0 HKLM "SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" "Release"
   ${If} $0 < 378389
@@ -72,6 +72,14 @@ FunctionEnd
 Section "$(SecApp)" SEC_APP
   SectionIn RO
   SetShellVarContext all
+  ; remove an install of the earlier "Johnny Bravo Partition Manager" (same program, old name)
+  ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\JohnnyBravoPartition" "InstallLocation"
+  ${If} $0 != ""
+  ${AndIf} ${FileExists} "$0\uninstall.exe"
+    ExecWait '"$0\uninstall.exe" /S _?=$0'
+    Delete "$0\uninstall.exe"
+    RMDir "$0"
+  ${EndIf}
   SetOutPath "$INSTDIR"
   File "..\out\${EXE}"
   File "..\README.md"
@@ -98,8 +106,8 @@ SectionEnd
 
 Section "$(SecUsb)" SEC_USB
   SetOutPath "$INSTDIR\USB"
-  File "..\winpe\Build-JBPartitionUSB.ps1"
-  File "..\winpe\Build-JBPartitionUSB.cmd"
+  File "..\winpe\Build-Stack42USB.ps1"
+  File "..\winpe\Build-Stack42USB.cmd"
   SetShellVarContext all
   CreateShortcut "$SMPROGRAMS\${APP}\USB-ISO builder.lnk" "$INSTDIR\USB"
 SectionEnd
@@ -109,8 +117,8 @@ Section "Uninstall"
   Delete "$INSTDIR\${EXE}"
   Delete "$INSTDIR\README.md"
   Delete "$INSTDIR\settings.ini"
-  Delete "$INSTDIR\USB\Build-JBPartitionUSB.ps1"
-  Delete "$INSTDIR\USB\Build-JBPartitionUSB.cmd"
+  Delete "$INSTDIR\USB\Build-Stack42USB.ps1"
+  Delete "$INSTDIR\USB\Build-Stack42USB.cmd"
   RMDir "$INSTDIR\USB"
   Delete "$INSTDIR\uninstall.exe"
   RMDir "$INSTDIR"

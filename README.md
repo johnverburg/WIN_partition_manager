@@ -1,8 +1,7 @@
-# Johnny Bravo Partition Manager
+# stack42 Partition Manager
 
 A partition manager for Windows that moves, grows and shrinks partitions. It shares its look with
-the Johnny Bravo LAN Scanner: one
-accent colour (the blond quiff, `#ffc629`), light and dark themes, and Dutch / English / German.
+the LAN Scanner: one accent colour (the blond quiff, `#ffc629`), light and dark themes, and Dutch / English / German.
 
 ![Main window](docs/screenshot-light.png)
 
@@ -13,7 +12,7 @@ like. Nothing is written until you press the yellow button.
 |---|---|
 | ![Dark](docs/screenshot-dark.png) | ![Resize](docs/screenshot-resize.png) |
 
-> **Status:** version 1.0.2. The move engine and the FAT resizer pass automated tests on disk images.
+> **Status:** version 1.0.3. The move engine and the FAT resizer pass automated tests on disk images.
 > The Windows-specific code has not yet been run on real disks: partition tables, volume locking,
 > diskpart and boot repair. Try it in a VM first, or use **More › Simulation mode**, which checks and
 > logs everything but writes nothing.
@@ -26,10 +25,10 @@ All files are in [`release/`](release):
 
 | File | Use |
 |---|---|
-| `JohnnyBravoPartition-Setup-1.0.2.exe` | Installer with a Start menu entry and an uninstaller. Silent install: `/S` |
-| `JohnnyBravoPartition-1.0.2-x64.msi` | MSI for Intune, GPO or SCCM on 64-bit Windows, including Windows 11 ARM64 |
-| `JohnnyBravoPartition-1.0.2-x86.msi` | MSI for 32-bit Windows |
-| `JohnnyBravoPartition-1.0.2-portable.zip` | Runs without installing. Includes the bootable USB/ISO builder |
+| `stack42-PartitionManager-Setup-1.0.3.exe` | Installer with a Start menu entry and an uninstaller. Silent install: `/S` |
+| `stack42-PartitionManager-1.0.3-x64.msi` | MSI for Intune, GPO or SCCM on 64-bit Windows, including Windows 11 ARM64 |
+| `stack42-PartitionManager-1.0.3-x86.msi` | MSI for 32-bit Windows |
+| `stack42-PartitionManager-1.0.3-portable.zip` | Runs without installing. Includes the bootable USB/ISO builder |
 | `SHA256SUMS.txt` | Checksums |
 
 One executable covers every CPU. It is built "AnyCPU" against .NET Framework 4.5:
@@ -41,12 +40,13 @@ One executable covers every CPU. It is built "AnyCPU" against .NET Framework 4.5
 Deploy with Intune (Win32 app or line-of-business MSI):
 
 ```
-msiexec /i JohnnyBravoPartition-1.0.2-x64.msi /qn
-JohnnyBravoPartition-Setup-1.0.2.exe /S
+msiexec /i stack42-PartitionManager-1.0.3-x64.msi /qn
+stack42-PartitionManager-Setup-1.0.3.exe /S
 ```
 
 ## Changes
 
+* **1.0.3** — Renamed from "Johnny Bravo Partition Manager" to **stack42 Partition Manager**, with new file names (`stack42-PartitionManager…`). The installer removes an existing Johnny Bravo install, the MSI upgrades it, and installed copies keep their settings.
 * **1.0.2** — Update button: the program checks GitHub for a newer release (at startup, or via *More › Check for updates*). The update is downloaded, checked against the release's SHA256SUMS.txt, and installed the same way the program was installed: setup.exe, MSI, or by replacing the portable exe.
 * **1.0.1** — Grow and shrink an unlocked BitLocker volume that has NTFS inside (Windows 11 encrypts C: by default, also in VMs). BitLocker stays on; Windows resizes the encrypted volume itself. The message for in-use partitions now only appears when neither resizing nor moving is possible.
 * **1.0.0** — First release.
@@ -94,9 +94,9 @@ Dynamic disks and Storage Spaces are shown but not changed.
 * **Repair boot files** with bcdboot, for UEFI or BIOS.
 * **Undo** and **clear queue** before applying.
 * **Simulation mode** checks every step and logs it, but writes nothing.
-* **Demo mode** (`JohnnyBravoPartition.exe --demo`) shows made-up disks, so you can try the program
+* **Demo mode** (`stack42-PartitionManager.exe --demo`) shows made-up disks, so you can try the program
   safely.
-* **Logs** are written next to the exe (portable or USB) or to `%ProgramData%\JohnnyBravoPartition\logs`.
+* **Logs** are written next to the exe (portable or USB) or to `%ProgramData%\stack42PartitionManager\logs`.
 
 ## How a move works
 
@@ -160,9 +160,9 @@ Build the media on any Windows 10/11 PC that has the free
 [Windows ADK and the Windows PE add-on](https://learn.microsoft.com/windows-hardware/get-started/adk-install):
 
 ```
-USB\Build-JBPartitionUSB.cmd                                  # double-click; asks what to make
-powershell -File Build-JBPartitionUSB.ps1 -UsbDrive E:        # formats E: and makes it bootable
-powershell -File Build-JBPartitionUSB.ps1 -IsoPath C:\Temp\JBPartition.iso
+USB\Build-Stack42USB.cmd                                  # double-click; asks what to make
+powershell -File Build-Stack42USB.ps1 -UsbDrive E:        # formats E: and makes it bootable
+powershell -File Build-Stack42USB.ps1 -IsoPath C:\Temp\JBPartition.iso
 ```
 
 Options:
@@ -189,7 +189,7 @@ The project builds on Linux or Windows, without Visual Studio. It needs:
 * `nsis` and `wixl` (msitools) for the installers.
 
 ```
-./build.sh        # → out/JohnnyBravoPartition.exe
+./build.sh        # → out/stack42-PartitionManager.exe
 ./package.sh      # → release/: setup.exe, x64/x86 MSI, portable zip, source zip, checksums
 ```
 
