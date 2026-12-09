@@ -1,4 +1,4 @@
-58911d63eb86773d78938729bd4761a1cf4edcd55923dc1702882686c86d17ba  stack42-PartitionManager-1.0.3-portable.zip
-cb2c43f83d5197c5da6c8b2be25247ceb4853d5f30af2f8146746c2362cb9643  stack42-PartitionManager-1.0.3-x64.msi
-a61bfd070877485b6a0711c42b2851582d0ea9a0e18b686a1f8844ef66e972d5  stack42-PartitionManager-1.0.3-x86.msi
-abbc4cc85c90bf101e33d5b0b94e556d849721640cbb00631453f0882b6a6d7d  stack42-PartitionManager-Setup-1.0.3.exe
+9ec0f076275092e6b1e00d815e12eed776ca375d775611e475ebf443715ab286  JohnnyBravoPartition-1.0.4-portable.zip
+a6be9ccf7ac346d6e115a2ae8b5039bfbcf62c0e9ed396a5c53846787b3ce1c8  JohnnyBravoPartition-1.0.4-x64.msi
+48f2c5f4e84a73e8dabdd74420707cc93c421bc83b7f1650a19de72345d32f6c  JohnnyBravoPartition-1.0.4-x86.msi
+9cd82e156ad458b19384e5f83af848303394a2a7b1c33c52e534c974233aab3e  JohnnyBravoPartition-Setup-1.0.4.exe

@@ -7,7 +7,7 @@ using Microsoft.Win32;
 
 namespace JBPartition.App
 {
-    /// <summary>Colours of the LAN Scanner: one accent ("de kuif", #ffc629), light and dark.</summary>
+    /// <summary>Colours of the Johnny Bravo LAN Scanner: one accent ("de kuif", #ffc629), light and dark.</summary>
     public sealed class Palette
     {
         public Color Bg, Chrome, Field, Line, LineSoft, Text, Muted, Blonde, BlondeInk, BlondeWash, Up, Down, RowHover, Focus, Hatch;

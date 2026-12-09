@@ -40,7 +40,7 @@ namespace JBPartition.Core
         public static string Run(IEnumerable<string> lines, Action<string> log)
         {
             var script = string.Join("\r\n", lines) + "\r\nexit\r\n";
-            string file = Path.Combine(Path.GetTempPath(), "s42pm-dp-" + Guid.NewGuid().ToString("N") + ".txt");
+            string file = Path.Combine(Path.GetTempPath(), "jbpm-dp-" + Guid.NewGuid().ToString("N") + ".txt");
             File.WriteAllText(file, script, Encoding.ASCII);
             try
             {
@@ -178,12 +178,12 @@ namespace JBPartition.Core
         {
             string hive = Path.Combine(windowsRoot, @"Windows\System32\config\SYSTEM");
             if (!File.Exists(hive)) return 0;
-            const string mount = @"HKLM\S42PM_OFFLINE";
+            const string mount = @"HKLM\JBPM_OFFLINE";
             if (Proc.Run(Proc.Sys("reg.exe"), "load " + mount + " \"" + hive + "\"", out string o) != 0) { log?.Invoke("reg load failed: " + o); return 0; }
             int n = 0;
             try
             {
-                using (var k = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"S42PM_OFFLINE\MountedDevices", true))
+                using (var k = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"JBPM_OFFLINE\MountedDevices", true))
                 {
                     if (k != null)
                         foreach (var name in k.GetValueNames())

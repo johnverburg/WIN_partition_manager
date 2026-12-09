@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Builds a bootable USB stick and/or ISO with stack42 Partition Manager on Windows PE.
+  Builds a bootable USB stick and/or ISO with Johnny Bravo Partition Manager on Windows PE.
 
 .DESCRIPTION
   Use the bootable edition to move or resize partitions that Windows is using (C:, the page file
@@ -24,11 +24,11 @@
   Screen resolution in WinPE, default 1280x800 (falls back automatically if unsupported).
 
 .EXAMPLE
-  .\Build-Stack42USB.ps1 -UsbDrive E:
+  .\Build-JBPartitionUSB.ps1 -UsbDrive E:
 .EXAMPLE
-  .\Build-Stack42USB.ps1 -IsoPath C:\Temp\JBPartition.iso
+  .\Build-JBPartitionUSB.ps1 -IsoPath C:\Temp\JBPartition.iso
 .EXAMPLE
-  .\Build-Stack42USB.ps1 -UsbDrive E: -IsoPath C:\Temp\JBPartition.iso -Arch arm64 -InputLocale 0409:00020409
+  .\Build-JBPartitionUSB.ps1 -UsbDrive E: -IsoPath C:\Temp\JBPartition.iso -Arch arm64 -InputLocale 0409:00020409
 #>
 [CmdletBinding()]
 param(
@@ -62,18 +62,18 @@ if ($UsbDrive) {
     }
 }
 if (-not $ExePath) {
-    foreach ($c in @((Join-Path $PSScriptRoot 'stack42-PartitionManager.exe'), (Join-Path (Split-Path $PSScriptRoot) 'stack42-PartitionManager.exe'))) {
+    foreach ($c in @((Join-Path $PSScriptRoot 'JohnnyBravoPartition.exe'), (Join-Path (Split-Path $PSScriptRoot) 'JohnnyBravoPartition.exe'))) {
         if (Test-Path $c) { $ExePath = $c; break }
     }
 }
-if (-not $ExePath -or -not (Test-Path $ExePath)) { Fail 'stack42-PartitionManager.exe not found. Put it next to this script or pass -ExePath.' }
+if (-not $ExePath -or -not (Test-Path $ExePath)) { Fail 'JohnnyBravoPartition.exe not found. Put it next to this script or pass -ExePath.' }
 
 $kits = $null
 foreach ($k in 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows Kits\Installed Roots', 'HKLM:\SOFTWARE\Microsoft\Windows Kits\Installed Roots') {
     $v = (Get-ItemProperty $k -ErrorAction SilentlyContinue).KitsRoot10
     if ($v) { $kits = $v; break }
 }
-if (-not $kits) { Fail 'Windows ADK not found. Install the ADK and the Windows PE add-on first (see the help: Get-Help .\Build-Stack42USB.ps1).' }
+if (-not $kits) { Fail 'Windows ADK not found. Install the ADK and the Windows PE add-on first (see the help: Get-Help .\Build-JBPartitionUSB.ps1).' }
 $adk = Join-Path $kits 'Assessment and Deployment Kit'
 $dandi = Join-Path $adk 'Deployment Tools\DandISetEnv.bat'
 $peRoot = Join-Path $adk "Windows Preinstallation Environment\$Arch"
@@ -113,7 +113,7 @@ try {
     }
 
     Step 'Copying the program'
-    $dest = Join-Path $mount 'STACK42'
+    $dest = Join-Path $mount 'JBPM'
     New-Item -ItemType Directory -Force $dest | Out-Null
     Copy-Item $ExePath $dest -Force
     $readme = Join-Path (Split-Path $ExePath) 'README.md'
@@ -125,16 +125,16 @@ try {
 @echo off
 wpeinit
 powercfg /s 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c >nul 2>&1
-set JB=X:\STACK42
+set JB=X:\JBPM
 for %%d in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do (
-  if exist "%%d:\STACK42\stack42-PartitionManager.exe" if exist "%%d:\STACK42\usb.flag" set JB=%%d:\STACK42
+  if exist "%%d:\JBPM\JohnnyBravoPartition.exe" if exist "%%d:\JBPM\usb.flag" set JB=%%d:\JBPM
 )
 echo.
-echo   stack42 Partition Manager  -  %JB%
+echo   Johnny Bravo Partition Manager  -  %JB%
 echo   Close the program to restart, shut down or return to this prompt.
-echo   Start it again with:  "%JB%\stack42-PartitionManager.exe"
+echo   Start it again with:  "%JB%\JohnnyBravoPartition.exe"
 echo.
-start "" "%JB%\stack42-PartitionManager.exe"
+start "" "%JB%\JohnnyBravoPartition.exe"
 '@
     Set-Content -Path (Join-Path $mount 'Windows\System32\startnet.cmd') -Value $startnet -Encoding ASCII
 
@@ -163,8 +163,8 @@ if (-not $ok) { exit 1 }
 
 # A copy on the media itself: when started from the stick, journals and logs are written there.
 $media = Join-Path $WorkDir 'media'
-New-Item -ItemType Directory -Force (Join-Path $media 'STACK42') | Out-Null
-Copy-Item $ExePath (Join-Path $media 'STACK42') -Force
+New-Item -ItemType Directory -Force (Join-Path $media 'JBPM') | Out-Null
+Copy-Item $ExePath (Join-Path $media 'JBPM') -Force
 
 # ---------------------------------------------------------------- output
 $make = Join-Path $adk 'Windows Preinstallation Environment\MakeWinPEMedia.cmd'
@@ -182,7 +182,7 @@ if ($UsbDrive) {
     Step "Writing USB stick $UsbDrive"
     & cmd.exe /c "call `"$dandi`" >nul && `"$make`" /UFD /F `"$WorkDir`" $UsbDrive"
     if ($LASTEXITCODE -ne 0) { Fail 'MakeWinPEMedia /UFD failed. (Sticks over 32 GB: MakeWinPEMedia formats FAT32; use a stick of 32 GB or smaller, or write the ISO with Rufus.)' }
-    Set-Content -Path "$UsbDrive\STACK42\usb.flag" -Value 'Journals and logs of moves started from this stick are kept in this folder.' -Encoding ASCII
+    Set-Content -Path "$UsbDrive\JBPM\usb.flag" -Value 'Journals and logs of moves started from this stick are kept in this folder.' -Encoding ASCII
 }
 
 Step 'Done'

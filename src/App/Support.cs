@@ -20,8 +20,8 @@ namespace JBPartition.App
         {
             string dir = null;
             foreach (var cand in new[] { Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs"),
-                                         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "stack42PartitionManager", "logs"),
-                                         Path.Combine(Path.GetTempPath(), "stack42PartitionManager") })
+                                         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "JohnnyBravoPartition", "logs"),
+                                         Path.Combine(Path.GetTempPath(), "JohnnyBravoPartition") })
             {
                 try
                 {
@@ -32,7 +32,7 @@ namespace JBPartition.App
                 }
                 catch { }
             }
-            File = dir == null ? null : Path.Combine(dir, "stack42pm-" + DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".log");
+            File = dir == null ? null : Path.Combine(dir, "jbpm-" + DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".log");
         }
 
         public static void Write(string s)
@@ -58,11 +58,12 @@ namespace JBPartition.App
             bool installed = exeDir.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), StringComparison.OrdinalIgnoreCase)
                 || (Environment.GetEnvironmentVariable("ProgramW6432") is string pf && exeDir.StartsWith(pf, StringComparison.OrdinalIgnoreCase));
             string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            Path_ = installed ? Path.Combine(appData, "stack42PartitionManager", "settings.ini") : local;
-            // settings of the earlier "Johnny Bravo" builds
-            string legacy = Path.Combine(appData, "JohnnyBravoPartition", "settings.ini");
-            if (installed && !System.IO.File.Exists(Path_) && System.IO.File.Exists(legacy))
-                try { Directory.CreateDirectory(Path.GetDirectoryName(Path_)); System.IO.File.Copy(legacy, Path_); } catch { }
+            Path_ = installed ? Path.Combine(appData, "JohnnyBravoPartition", "settings.ini") : local;
+            // 1.0.3 was called "stack42 Partition Manager" and kept its settings elsewhere
+            string s42 = Path.Combine(appData, "stack42PartitionManager", "settings.ini");
+            if (installed && System.IO.File.Exists(s42) &&
+                (!System.IO.File.Exists(Path_) || System.IO.File.GetLastWriteTimeUtc(s42) > System.IO.File.GetLastWriteTimeUtc(Path_)))
+                try { Directory.CreateDirectory(Path.GetDirectoryName(Path_)); System.IO.File.Copy(s42, Path_, true); } catch { }
             try
             {
                 if (!System.IO.File.Exists(Path_)) return s;

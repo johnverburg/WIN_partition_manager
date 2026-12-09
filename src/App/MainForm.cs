@@ -36,7 +36,7 @@ namespace JBPartition.App
         public MainForm(bool demo, Settings s)
         {
             _demo = demo; _set = s;
-            Text = "stack42 Partition Manager";
+            Text = "Johnny Bravo Partition Manager";
             Font = Theme.Ui;
             AutoScaleMode = AutoScaleMode.None;
             MinimumSize = new Size(Theme.S(980), Theme.S(640));
@@ -178,7 +178,7 @@ namespace JBPartition.App
 
         void Relabel()
         {
-            _title.Text = "stack42 Partition Manager";
+            _title.Text = "Johnny Bravo Partition Manager";
             _bResize.Text = I18n.T("b_resize"); _bCreate.Text = I18n.T("b_create"); _bDelete.Text = I18n.T("b_delete");
             _bFormat.Text = I18n.T("b_format"); _bCopy.Text = I18n.T("b_copy"); _bMore.Text = I18n.T("b_more"); _bRefresh.Text = I18n.T("b_refresh");
             _lang.Text = I18n.Lang == "en" ? "English" : I18n.Lang == "de" ? "Deutsch" : "Nederlands";
@@ -597,7 +597,7 @@ namespace JBPartition.App
                     var bl = d1.Partitions.First(x => x.Fs == FsKind.BitLocker);
                     return new ResizeMoveDialog(d1, bl, 14 * Units.GiB, long.MaxValue, false, null);
                 case "update":
-                    var rel = new ReleaseInfo { Version = new Version(1, 0, 2), Tag = "v1.0.2", Notes = "Bug fix release of **stack42 Partition Manager**.\n\n**Changed**\n- Example change one\n- Example change two" };
+                    var rel = new ReleaseInfo { Version = new Version(1, 0, 2), Tag = "v1.0.2", Notes = "Bug fix release of **Johnny Bravo Partition Manager**.\n\n**Changed**\n- Example change one\n- Example change two" };
                     return new UpdateDialog(rel, InstallKind.Setup);
                 case "create": return new CreateDialog(d1, Regions.FreeRegions(d1).Last(), new List<char> { 'H', 'I', 'J' });
                 case "apply": return new ApplyDialog(_q.Ops, false);
@@ -649,7 +649,7 @@ namespace JBPartition.App
             m.Items.Add(new ToolStripSeparator());
             Add("m_update", () => CheckUpdate(true), !_demo && Updater.Kind() != InstallKind.None);
             Add("m_autoupdate", () => { _set.AutoUpdate = !_set.AutoUpdate; _set.Save(); }, Updater.Kind() != InstallKind.None, _set.AutoUpdate);
-            Add("m_about", () => MessageDialog.Info(this, "stack42 Partition Manager",
+            Add("m_about", () => MessageDialog.Info(this, "Johnny Bravo Partition Manager",
                 I18n.F("about", Application.ProductVersion, Environment.Is64BitProcess ? "64-bit" : "32-bit", Environment.OSVersion.VersionString,
                        Environment.Version.ToString(), AppLog.File ?? "-")));
         }

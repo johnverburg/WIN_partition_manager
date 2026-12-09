@@ -64,7 +64,7 @@ namespace JBPartition.App
         {
             Tls();
             var r = (HttpWebRequest)WebRequest.Create(url);
-            r.UserAgent = "stack42-PartitionManager/" + Current;
+            r.UserAgent = "JohnnyBravoPartition/" + Current;
             r.Accept = "application/vnd.github+json, application/octet-stream, */*";
             r.Timeout = 20000; r.ReadWriteTimeout = 60000;
             r.AllowAutoRedirect = true;
@@ -102,10 +102,10 @@ namespace JBPartition.App
             if (!programFiles) return InstallKind.Portable;
             try
             {
-                // the MSI writes HKLM\Software\stack42PartitionManager\installed (older MSIs: ...\JohnnyBravoPartition); setup.exe does not
+                // the MSI writes HKLM\Software\JohnnyBravoPartition\installed (1.0.3: ...\stack42PartitionManager); setup.exe does not
                 foreach (var view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
                     using (var b = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view))
-                        foreach (var name in new[] { @"Software\stack42PartitionManager", @"Software\JohnnyBravoPartition" })
+                        foreach (var name in new[] { @"Software\JohnnyBravoPartition", @"Software\stack42PartitionManager" })
                             using (var k = b.OpenSubKey(name))
                                 if (k?.GetValue("installed") != null) return InstallKind.Msi;
             }
@@ -162,7 +162,7 @@ namespace JBPartition.App
             string name = AssetFor(r, kind) ?? throw new InvalidOperationException(I18n.T("upd_noasset"));
             if (!r.Assets.TryGetValue("SHA256SUMS.txt", out var sumsUrl)) throw new InvalidOperationException(I18n.T("upd_nosums"));
 
-            string dir = Path.Combine(Path.GetTempPath(), "stack42-PartitionManager-update-" + r.Version);
+            string dir = Path.Combine(Path.GetTempPath(), "JohnnyBravoPartition-update-" + r.Version);
             Directory.CreateDirectory(dir);
             string sumsFile = Path.Combine(dir, "SHA256SUMS.txt");
             string file = Path.Combine(dir, name);
@@ -192,8 +192,8 @@ namespace JBPartition.App
                     using (var zip = ZipFile.OpenRead(file))
                     {
                         var entry = zip.Entries.FirstOrDefault(e => e.FullName.Count(c => c == '/') == 1 &&
-                                         (e.FullName.EndsWith("/stack42-PartitionManager.exe", StringComparison.OrdinalIgnoreCase)
-                                       || e.FullName.EndsWith("/JohnnyBravoPartition.exe", StringComparison.OrdinalIgnoreCase)))
+                                         (e.FullName.EndsWith("/JohnnyBravoPartition.exe", StringComparison.OrdinalIgnoreCase)
+                                       || e.FullName.EndsWith("/stack42-PartitionManager.exe", StringComparison.OrdinalIgnoreCase)))
                                     ?? throw new InvalidOperationException(I18n.T("upd_noasset"));
                         string fresh = exe + ".new", old = exe + ".old";
                         entry.ExtractToFile(fresh, true);
@@ -211,7 +211,7 @@ namespace JBPartition.App
         static void RunAfterExit(string command)
         {
             int pid = Process.GetCurrentProcess().Id;
-            string script = Path.Combine(Path.GetTempPath(), "s42pm-update-" + pid + ".cmd");
+            string script = Path.Combine(Path.GetTempPath(), "jbpm-update-" + pid + ".cmd");
             File.WriteAllText(script,
                 "@echo off\r\n:wait\r\ntasklist /fi \"PID eq " + pid + "\" | find \"" + pid + "\" >nul && (ping -n 2 127.0.0.1 >nul & goto wait)\r\n" +
                 command + "\r\ndel \"%~f0\"\r\n", Encoding.ASCII);
